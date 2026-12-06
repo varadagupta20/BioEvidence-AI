@@ -1,0 +1,305 @@
+\documentclass[conference]{IEEEtran}
+% Self-contained version of report/main.tex. Compile with pdfLaTeX (e.g. Overleaf) or XeLaTeX;
+% needs only the figures/ folder next to it.
+\IEEEoverridecommandlockouts
+% IEEE requires Times. Works with pdfLaTeX (Overleaf) and XeTeX (Tectonic).
+% newtxmath supplies the amssymb symbols, so amssymb is not loaded separately.
+\usepackage{amsmath}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{newtxmath}
+  \usepackage[no-math]{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+    ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\else
+  \usepackage[T1]{fontenc}
+  \usepackage{newtxtext,newtxmath}
+\fi
+\usepackage{cite}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+% Numbers below come from the outputs of BioEvidence_AI.ipynb.
+\newcommand{\NTest}{500}
+\newcommand{\TorchVersion}{2.15.0}
+\newcommand{\TransformersVersion}{4.57.6}
+\newcommand{\AbsWordsMedian}{200}
+\newcommand{\AbsWordsPninetyfive}{287}
+\newcommand{\QWordsMedian}{13}
+\newcommand{\YearMin}{1989}
+\newcommand{\YearMax}{2017}
+\newcommand{\BzeroF}{0.400}
+\newcommand{\BzeroAcc}{0.574}
+\newcommand{\BzeroCIlo}{0.359}
+\newcommand{\BzeroCIhi}{0.447}
+\newcommand{\BzeroRecY}{0.775}
+\newcommand{\BzeroRecN}{0.420}
+\newcommand{\BzeroRecM}{0.036}
+\newcommand{\BzeroTok}{219}
+\newcommand{\BzeroTrunc}{0.0}
+\newcommand{\BzeroLatMed}{4}
+\newcommand{\BzeroLatP}{17}
+\newcommand{\BzeroInvalid}{0.0}
+\newcommand{\BzeroPredMaybe}{3}
+\newcommand{\MoneF}{0.168}
+\newcommand{\MoneAcc}{0.338}
+\newcommand{\MoneCIlo}{0.152}
+\newcommand{\MoneCIhi}{0.181}
+\newcommand{\MoneRecY}{0.000}
+\newcommand{\MoneRecN}{1.000}
+\newcommand{\MoneRecM}{0.000}
+\newcommand{\MoneTok}{71}
+\newcommand{\MoneTrunc}{0.0}
+\newcommand{\MoneLatMed}{231}
+\newcommand{\MoneLatP}{929}
+\newcommand{\MoneInvalid}{0.0}
+\newcommand{\MonePredMaybe}{0}
+\newcommand{\MtwoF}{0.339}
+\newcommand{\MtwoAcc}{0.542}
+\newcommand{\MtwoCIlo}{0.308}
+\newcommand{\MtwoCIhi}{0.366}
+\newcommand{\MtwoRecY}{0.804}
+\newcommand{\MtwoRecN}{0.290}
+\newcommand{\MtwoRecM}{0.000}
+\newcommand{\MtwoTok}{380}
+\newcommand{\MtwoTrunc}{18.2}
+\newcommand{\MtwoLatMed}{1028}
+\newcommand{\MtwoLatP}{3066}
+\newcommand{\MtwoInvalid}{0.0}
+\newcommand{\MtwoPredMaybe}{0}
+\newcommand{\MthreeF}{0.344}
+\newcommand{\MthreeAcc}{0.548}
+\newcommand{\MthreeCIlo}{0.313}
+\newcommand{\MthreeCIhi}{0.373}
+\newcommand{\MthreeRecY}{0.808}
+\newcommand{\MthreeRecN}{0.302}
+\newcommand{\MthreeRecM}{0.000}
+\newcommand{\MthreeTok}{140}
+\newcommand{\MthreeTrunc}{0.0}
+\newcommand{\MthreeLatMed}{372}
+\newcommand{\MthreeLatP}{808}
+\newcommand{\MthreeInvalid}{0.0}
+\newcommand{\MthreePredMaybe}{0}
+\newcommand{\MfourF}{0.453}
+\newcommand{\MfourAcc}{0.616}
+\newcommand{\MfourCIlo}{0.411}
+\newcommand{\MfourCIhi}{0.500}
+\newcommand{\MfourRecY}{0.797}
+\newcommand{\MfourRecN}{0.497}
+\newcommand{\MfourRecM}{0.073}
+\newcommand{\MfourTok}{380}
+\newcommand{\MfourTrunc}{18.2}
+\newcommand{\MfourLatMed}{633}
+\newcommand{\MfourLatP}{1930}
+\newcommand{\MfourInvalid}{0.0}
+\newcommand{\MfourPredMaybe}{22}
+\newcommand{\MfiveF}{0.334}
+\newcommand{\MfiveAcc}{0.568}
+\newcommand{\MfiveCIlo}{0.296}
+\newcommand{\MfiveCIhi}{0.380}
+\newcommand{\MfiveRecY}{0.935}
+\newcommand{\MfiveRecN}{0.142}
+\newcommand{\MfiveRecM}{0.036}
+\newcommand{\MfiveTok}{140}
+\newcommand{\MfiveTrunc}{0.0}
+\newcommand{\MfiveLatMed}{334}
+\newcommand{\MfiveLatP}{635}
+\newcommand{\MfiveInvalid}{0.0}
+\newcommand{\MfivePredMaybe}{6}
+\newcommand{\dMtwoMone}{\ensuremath{+}0.170}
+\newcommand{\dMtwoMoneLo}{\ensuremath{+}0.137}
+\newcommand{\dMtwoMoneHi}{\ensuremath{+}0.202}
+\newcommand{\dMthreeMtwo}{\ensuremath{+}0.005}
+\newcommand{\dMthreeMtwoLo}{\ensuremath{-}0.024}
+\newcommand{\dMthreeMtwoHi}{\ensuremath{+}0.036}
+\newcommand{\dMthreeMone}{\ensuremath{+}0.176}
+\newcommand{\dMthreeMoneLo}{\ensuremath{+}0.140}
+\newcommand{\dMthreeMoneHi}{\ensuremath{+}0.209}
+\newcommand{\dMfourMtwo}{\ensuremath{+}0.115}
+\newcommand{\dMfourMtwoLo}{\ensuremath{+}0.067}
+\newcommand{\dMfourMtwoHi}{\ensuremath{+}0.167}
+\newcommand{\dMfiveMfour}{\ensuremath{-}0.120}
+\newcommand{\dMfiveMfourLo}{\ensuremath{-}0.176}
+\newcommand{\dMfiveMfourHi}{\ensuremath{-}0.065}
+\newcommand{\dMfourBzero}{\ensuremath{+}0.053}
+\newcommand{\dMfourBzeroLo}{\ensuremath{-}0.007}
+\newcommand{\dMfourBzeroHi}{\ensuremath{+}0.115}
+\newcommand{\dMtwoBzero}{\ensuremath{-}0.062}
+\newcommand{\dMtwoBzeroLo}{\ensuremath{-}0.114}
+\newcommand{\dMtwoBzeroHi}{\ensuremath{-}0.012}
+\newcommand{\TokSavePct}{63}
+\newcommand{\LatSavePct}{64}
+\newcommand{\FTBestEpoch}{4}
+\newcommand{\FTEpochs}{4}
+\newcommand{\FTValF}{0.536}
+\newcommand{\FTEpochMin}{21}
+\newcommand{\FTWmaybe}{3.00}
+\newcommand{\BzeroQshortF}{0.384}
+\newcommand{\BzeroQlongF}{0.479}
+\newcommand{\MtwoQshortF}{0.328}
+\newcommand{\MtwoQlongF}{0.360}
+\newcommand{\MfourQshortF}{0.466}
+\newcommand{\MfourQlongF}{0.484}
+
+\begin{document}
+
+\title{BioEvidence AI: Does Supplied Evidence Help a Small Language Model Answer Biomedical Research Questions on a CPU?}
+
+\author{\IEEEauthorblockN{Varada Gupta}
+\IEEEauthorblockA{\textit{DATASCI 507: Data Science Analytics using Python} \\
+\textit{University of Michigan}\\
+Ann Arbor, MI, USA}}
+
+\maketitle
+
+\begin{abstract}
+Answering a biomedical research question from an abstract requires reading study results, not just matching keywords. We test whether a small instruction-tuned model, FLAN-T5-Small (77M parameters), benefits from supplied evidence on the 1,000 expert-labelled PubMedQA PQA-L questions (yes/no/maybe), running entirely on a laptop CPU. On a frozen, stratified 500-question test split, we compare six arms: a TF-IDF and logistic-regression baseline; zero-shot FLAN-T5 given the question only, the full abstract, or the two TF-IDF-selected sentences most similar to the question; and the same checkpoint fine-tuned on 450 training questions, given the full abstract or the selected sentences. Supplying the abstract raised zero-shot macro-F1 from \MoneF{} to \MtwoF{} ($\Delta$=\dMtwoMone, 95\% paired-bootstrap CI [\dMtwoMoneLo, \dMtwoMoneHi]). For the zero-shot model, two selected sentences matched the full abstract ($\Delta$=\dMthreeMtwo, CI [\dMthreeMtwoLo, \dMthreeMtwoHi]) while cutting input tokens by \TokSavePct\% and median latency by \LatSavePct\%. Fine-tuning on 450 questions gave the best macro-F1, \MfourF{} (\dMfourMtwo{} over zero-shot), on par with the trained TF-IDF baseline (\BzeroF). After fine-tuning, however, compression changed macro-F1 by \dMfiveMfour{}, because the model then relies on evidence the selector discards. No arm recovered the minority \emph{maybe} class (recall $\le$\MfourRecM). At this scale, supervision matters more than context length, and evidence selection is only safe for a model that does not yet read the results.
+\end{abstract}
+
+\begin{IEEEkeywords}
+biomedical question answering, PubMedQA, FLAN-T5, evidence selection, fine-tuning, efficiency
+\end{IEEEkeywords}
+
+\section{Introduction}
+Biomedical research questions such as ``Does treatment X reduce outcome Y?'' are usually answered by reading a study's results, which may be positive, negative or inconclusive. This raises a practical question: \emph{does a small, CPU-friendly model actually use the evidence it is given, and can that evidence be compressed without loss?}
+
+PubMedQA~\cite{jin2019pubmedqa} frames this as three-way classification. Given a question derived from an article title and the abstract with its conclusion removed, a system must answer \emph{yes}, \emph{no} or \emph{maybe}. This task has three useful properties: the expert labels are fixed, the evidence is supplied with each record, and the \emph{maybe} class directly tests how a model handles uncertainty.
+
+\textbf{Goal.} Our goal is to measure, on identical held-out questions, how much supplied evidence and supervised fine-tuning each contribute to the macro-F1 of FLAN-T5-Small~\cite{chung2024scaling,flant5card}, and what an evidence selector buys in tokens and CPU latency. We answer three questions. RQ1: does the abstract improve macro-F1 over the question alone? RQ2: do the two most question-similar sentences retain that benefit at lower cost? RQ3: which classes and abstract lengths explain the failures?
+
+\textbf{Contributions.} (i) A reproducible, fully local Python pipeline (pandas, scikit-learn, PyTorch, Hugging Face Transformers) with leakage tests and frozen PMID splits. (ii) A controlled six-arm ablation reported with paired-bootstrap uncertainty. (iii) An efficiency analysis and an error analysis by class, abstract length and evidence provenance.
+
+\section{Related Work}
+\textbf{Benchmarks and supervised models.} Jin et al.~\cite{jin2019pubmedqa} released PubMedQA and reported 78.0\% accuracy (72.2 macro-F1) for a single human annotator, a 55.2\% majority baseline, and 68.1\% accuracy (52.7 macro-F1) for their best BioBERT model with multi-phase fine-tuning on additional weakly labelled data. Domain-specific generative pre-training later raised accuracy further; BioGPT reported 78.2\%~\cite{luo2022biogpt}.
+
+\textbf{Instruction tuning.} T5 casts every task as text-to-text~\cite{raffel2020t5}. FLAN instruction tuning improves zero-shot generalisation across model sizes~\cite{chung2024scaling}, and the released FLAN-T5-Small checkpoint runs on a CPU~\cite{flant5card}. However, general instruction tuning does not guarantee biomedical reliability, so we measure that directly.
+
+\textbf{Retrieval and evidence grounding.} Retrieval-augmented generation (RAG) conditions a generator on retrieved passages~\cite{lewis2020rag}. In biomedicine, Li et al.~\cite{li2025biorab} benchmarked retrieval-augmented LLMs on many tasks and found gains alongside persistent weaknesses in robustness and self-awareness. PubMed Reasoner~\cite{zhang2026pubmedreasoner} combines iterative query refinement, PubMed retrieval and cited answer generation, and reports 78.3\% PubMedQA accuracy with a GPT-4o backbone. In contrast, Nourbakhsh et al.~\cite{nourbakhsh2026retrieval} evaluated 7B--72B open models across ten biomedical QA datasets, four retrievers and four corpora, and found retrieval gains that were small and inconsistent, typically within 1--2 points.
+
+\section{Method}
+\subsection{Problem formulation and data}
+Each record $i$ has a question $q_i$, an abstract context $c_i$ (one to nine labelled passages such as BACKGROUND, METHODS and RESULTS, with the conclusion removed) and a gold label $y_i \in \{\textit{yes},\textit{no},\textit{maybe}\}$. A system maps $f(q_i, e_i) \to \hat{y}_i$, where the evidence $e_i$ is empty, all of $c_i$, or a subset of its sentences. We use the official \texttt{ori\_pqal.json}~\cite{pubmedqarepo} (SHA-256 recorded). Our audit found 1,000 unique PMIDs, no empty or malformed fields, no duplicate question--abstract pairs, and a label split of 55.2\%/33.8\%/11.0\% (yes/no/maybe) that matches the published figures~\cite{jin2019pubmedqa} (Fig.~\ref{fig:data}). Questions have a median of \QWordsMedian{} words. Abstracts have a median of \AbsWordsMedian{} words (95th percentile \AbsWordsPninetyfive{}), and articles span \YearMin--\YearMax. We froze a stratified 450/50/500 train/validation/test split (seed 42) and saved the PMID lists. Because the split is custom, our numbers are not directly comparable with the official leaderboard. \texttt{LONG\_ANSWER} is dropped at load time, and unit tests assert that neither it nor the label appears in any model input.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_dataset.pdf}
+\caption{PQA-L audit, recomputed from the raw file: (a) class imbalance; (b) abstract length (dashed line: median).}
+\label{fig:data}
+\end{figure}
+
+\subsection{Experimental arms}
+\textbf{B0 (classical, trained).} TF-IDF features (1--2-grams, $\text{min\_df}=2$, at most 10,000 features, sublinear TF) over question plus abstract feed a logistic regression with class-balanced weights~\cite{pedregosa2011sklearn}. Negations are kept.
+
+\textbf{M1--M3 (zero-shot FLAN-T5-Small).} All three arms share one prompt (``Answer the biomedical research question using only the information provided. Return exactly one label: yes, no, or maybe. If the study is inconclusive, return maybe.''), a 480-token input budget, greedy decoding with at most 8 new tokens, and the same checkpoint, loaded through Transformers~\cite{wolf2020transformers}. Only the evidence slot changes: M1 receives ``No evidence provided.'', M2 the full abstract and M3 the top-$k{=}2$ selected sentences. When a prompt exceeds the budget, only the evidence is truncated, so the instruction and the ``Answer:'' cue survive, and the row is flagged.
+
+\textbf{Evidence selector.} Abstracts are split into sentences with a rule-based splitter that protects common abbreviations. A TF-IDF vectoriser fitted only on training questions and sentences scores each sentence by cosine similarity to the question. The top two sentences are restored to source order, and their indices are logged.
+
+\textbf{M4--M5 (fine-tuned).} We fine-tune the same checkpoint on the 450 training records. The input is the M2 prompt and the target is the label word. The loss is a per-example cross-entropy weighted by inverse class frequency (\emph{maybe} weight \FTWmaybe), mirroring B0's balancing. We train with AdamW~\cite{loshchilov2019adamw} (learning rate $3{\times}10^{-4}$, weight decay 0.01, batch size 8, linear decay with 10\% warm-up) for \FTEpochs{} epochs and keep the epoch with the best validation macro-F1 (epoch \FTBestEpoch, \FTValF). M4 evaluates the fine-tuned model on full abstracts. M5 evaluates it on selected sentences to test whether compression still holds once the model has been trained.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize, node distance=2mm and 4mm,
+  box/.style={draw, rounded corners=1pt, align=center, inner sep=2pt, fill=gray!8},
+  arm/.style={box, minimum width=27mm}, ->, >={Stealth[length=1.5mm]}]
+\node[box, minimum width=15mm] (d) {PQA-L\\question +\\abstract};
+\node[arm, right=6mm of d, yshift=9mm] (b0) {B0 TF-IDF + LR};
+\node[arm, below=1mm of b0] (m1) {M1/M2/M3 zero-shot\\none / full / top-2};
+\node[arm, below=1mm of m1] (m4) {M4/M5 fine-tuned\\full / top-2};
+\node[box, right=6mm of m1, minimum width=15mm] (e) {Same 500\\test PMIDs:\\F1, latency,\\errors};
+\foreach \n in {b0,m1,m4} {\draw (d.east) -- (\n.west); \draw (\n.east) -- (e.west);}
+\end{tikzpicture}
+\caption{Evaluation pipeline. The gold label is held out from every model input.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Evaluation protocol}
+The primary metric is macro-F1, which weights the rare \emph{maybe} class equally. We also report accuracy, per-class recall and confusion matrices. Invalid generations (any output not starting with a permitted label) count as errors and are never mapped to \emph{maybe}. Efficiency is measured as end-to-end wall-clock time per record, including evidence selection, with four fixed CPU threads after a warm-up call, together with input tokens and the truncation rate. Uncertainty uses 1,000 bootstrap resamples of the test PMIDs~\cite{efron1993bootstrap}. Differences between arms are estimated with a \emph{paired} bootstrap that resamples the same PMIDs for both arms. The prompt, $k$ and all hyperparameters were fixed in advance or chosen on validation data; the test split was used once.
+
+\section{Results}
+Table~\ref{tab:results} summarises the test results.
+
+\begin{table*}[t]
+\caption{Held-out test results (n=500, identical PMIDs for every arm). Recall is per class; tokens are mean model-input tokens; latency is median end-to-end CPU time per record (4 threads), including evidence selection.}
+\label{tab:results}
+\centering
+\begin{tabular}{lccccccc}
+\toprule
+Arm & Macro-F1 & Acc. & R$_{yes}$ & R$_{no}$ & R$_{maybe}$ & Tokens & Latency (ms) \\
+\midrule
+B0 TF-IDF + LR (trained) & 0.400 & 0.574 & 0.78 & 0.42 & 0.04 & 219 & 4 \\
+M1 Zero-shot, question only & 0.168 & 0.338 & 0.00 & 1.00 & 0.00 & 71 & 231 \\
+M2 Zero-shot, full abstract & 0.339 & 0.542 & 0.80 & 0.29 & 0.00 & 380 & 1028 \\
+M3 Zero-shot, top-2 sentences & 0.344 & 0.548 & 0.81 & 0.30 & 0.00 & 140 & 372 \\
+M4 Fine-tuned, full abstract & \textbf{0.453} & 0.616 & 0.80 & 0.50 & 0.07 & 380 & 633 \\
+M5 Fine-tuned, top-2 sentences & 0.334 & 0.568 & 0.93 & 0.14 & 0.04 & 140 & 334 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_macro_f1.pdf}
+\caption{Test macro-F1 by arm with 95\% bootstrap CIs (dotted line: $1/3$). Grey: trained classical model; blue: zero-shot; orange: fine-tuned.}
+\label{fig:f1}
+\end{figure}
+
+\subsection{RQ1: does the abstract help?}
+Yes. Without evidence, M1 answered \emph{no} to all \NTest{} questions (macro-F1 \MoneF, accuracy \MoneAcc). The model does not answer from parametric knowledge; it appears to latch onto the word ``No'' in the evidence placeholder, so M1 is best read as a lower bound. With the abstract, M2 reached \MtwoF{} ($\Delta$=\dMtwoMone, CI [\dMtwoMoneLo, \dMtwoMoneHi]) and answered \emph{yes} correctly \MtwoRecY{} of the time. Even so, zero-shot M2 stayed significantly below the trained TF-IDF baseline ($\Delta_{\text{M2}-\text{B0}}$=\dMtwoBzero, CI [\dMtwoBzeroLo, \dMtwoBzeroHi]). It never predicted \emph{maybe} (0 of 55 recalled), despite the explicit instruction to do so.
+
+\subsection{RQ2: is compressed evidence enough?}
+Two selected sentences did as well as the full abstract: M3 reached \MthreeF{} against \MtwoF{} for M2 ($\Delta$=\dMthreeMtwo, CI [\dMthreeMtwoLo, \dMthreeMtwoHi]). It used \MthreeTok{} input tokens instead of \MtwoTok{} (\TokSavePct\% fewer), took \MthreeLatMed{} ms instead of \MtwoLatMed{} ms median latency (\LatSavePct\% faster, including selection) and hit no truncation, whereas \MtwoTrunc\% of M2 prompts were truncated (Fig.~\ref{fig:eff}). M2 and M3 agreed on 81\% of questions, and their disagreements were balanced (39 vs.\ 42 records). Evidence provenance tempers this result. The lexical selector mostly chose BACKGROUND or OBJECTIVE sentences that restate the question; only 35\% of test records received any RESULTS sentence, and M3's accuracy was similar with or without one (54.2\% vs.\ 55.1\%). The equivalence of M2 and M3 therefore suggests that the zero-shot model draws little on the findings themselves: it gains from topical context, not from reading the results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_efficiency.pdf}
+\caption{Accuracy--efficiency trade-off: mean input tokens vs.\ median per-record CPU latency, annotated with macro-F1.}
+\label{fig:eff}
+\end{figure}
+
+\subsection{Effect of fine-tuning}
+Supervision produced the largest gain of any intervention. Validation macro-F1 rose from 0.239 after epoch 1 to \FTValF{} after epoch \FTBestEpoch, and on the test set M4 reached \MfourF{} (accuracy \MfourAcc), \dMfourMtwo{} over zero-shot M2 on identical inputs (CI [\dMfourMtwoLo, \dMfourMtwoHi]). Recall on \emph{no} rose from \MtwoRecN{} to \MfourRecN, and M4 was the only generative arm to predict \emph{maybe} at all (\MfourPredMaybe{} times). Against the trained TF-IDF baseline, M4 was higher by \dMfourBzero{}, but the interval includes zero ([\dMfourBzeroLo, \dMfourBzeroHi]). With 450 training examples, a 77M-parameter transformer is only marginally better than a linear bag-of-words model.
+
+Fine-tuning also reversed the compression result. Given the same two selected sentences, the fine-tuned model's macro-F1 changed by \dMfiveMfour{} (M5 vs.\ M4, CI [\dMfiveMfourLo, \dMfiveMfourHi]) and collapsed towards \emph{yes} (recall \MfiveRecY{} on \emph{yes} but \MfiveRecN{} on \emph{no}). M4 and M5 disagreed on 31\% of questions, and M4 was right on 78 of them versus 54 for M5. Once trained, the model draws on parts of the abstract that a question-similarity selector discards. The efficiency saving persisted (median latency \MfourLatMed{}\,ms to \MfiveLatMed{}\,ms), but it now has a clear accuracy cost.
+
+\subsection{RQ3: where do models fail?}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_confusion.pdf}
+\caption{Test confusion matrices (rows: gold; columns: predicted; Y/N/M = yes/no/maybe).}
+\label{fig:cm}
+\end{figure*}
+\textbf{Class.} The dominant failure is the \emph{maybe} class (Fig.~\ref{fig:cm}). No zero-shot arm ever produced it, and the best recall was \MfourRecM{} (M4, 4 of 55), even with a 3$\times$ class weight in training. Every arm over-predicts \emph{yes}, the majority class. This supports our hypothesis that uncertainty is hardest. Small models default to a confident answer, which is the riskiest error for evidence synthesis.
+
+\textbf{Abstract length.} Contrary to our hypothesis, longer abstracts were not harder. Macro-F1 on the longest quartile was equal to or higher than on the shortest for B0 (\BzeroQshortF{} to \BzeroQlongF), M2 (\MtwoQshortF{} to \MtwoQlongF) and M4 (\MfourQshortF{} to \MfourQlongF). Likewise, the 91 truncated M4 prompts were answered more accurately than the untruncated ones (70.3\% vs.\ 59.7\%). Long abstracts tend to report more explicit results, and losing the tail of the methods text rarely removes the deciding evidence.
+
+\textbf{Evidence provenance.} For the selector arms, the main error source is \emph{evidence omission}. A lexical match to the question favours sentences that restate it. This is harmless for a zero-shot model that ignores the findings, but costly for a fine-tuned model that has learned to use them (M5 vs.\ M4).
+
+\section{Conclusion}
+We built a fully local, reproducible pipeline and ran a controlled six-arm study of whether supplied evidence helps FLAN-T5-Small answer PubMedQA questions on a laptop CPU. For RQ1, the abstract helps: zero-shot macro-F1 rose from \MoneF{} to \MtwoF, although this remained below a trained TF-IDF model (\BzeroF). For RQ2, two selected sentences preserved zero-shot accuracy with \TokSavePct\% fewer tokens and \LatSavePct\% lower latency. This compression became harmful ($\Delta$=\dMfiveMfour) once the model was fine-tuned, because it then uses evidence the selector discards. Fine-tuning on 450 examples gave the best result (\MfourF{} macro-F1, \MfourAcc{} accuracy), statistically on par with the classical baseline. For RQ3, the \emph{maybe} class is the dominant failure (recall at most \MfourRecM), whereas abstract length is not.
+
+\textbf{Limitations.} The test split is custom (results are not leaderboard-comparable), the validation set is small (50 questions, so epoch selection is noisy), and the best epoch was the last one, so longer training may help. Inputs were capped at 480 tokens, and latencies come from one shared laptop: absolute values varied between runs by up to about 40\%, so we compare latency only within pairs of arms run back to back. We used a single prompt and model size, and our error analysis is quantitative rather than a validated faithfulness review. Future work could use a results-aware selector (e.g., weighting RESULTS sentences), biomedical encoders, and calibrated abstention for \emph{maybe}.
+
+\section*{Reproducibility}
+Code, frozen splits, per-record predictions (raw generations, selected sentence indices, tokens, latency) and the Jupyter notebook that generates every number and figure in this paper are in the project repository. All reported numbers come from the saved pipeline outputs. This is a research prototype, not medical advice.
+
+\begin{thebibliography}{00}
+\bibitem{jin2019pubmedqa} Q. Jin, B. Dhingra, Z. Liu, W. W. Cohen, and X. Lu, ``PubMedQA: A dataset for biomedical research question answering,'' in \textit{Proc. EMNLP-IJCNLP}, Hong Kong, China, 2019, pp. 2567--2577, doi: 10.18653/v1/D19-1259.
+\bibitem{pubmedqarepo} PubMedQA contributors, ``PubMedQA official dataset and evaluation repository.'' [Online]. Available: \url{https://github.com/pubmedqa/pubmedqa}
+\bibitem{chung2024scaling} H. W. Chung \textit{et al.}, ``Scaling instruction-finetuned language models,'' \textit{J. Mach. Learn. Res.}, vol. 25, no. 70, pp. 1--53, 2024.
+\bibitem{flant5card} Google, ``google/flan-t5-small,'' Hugging Face model card. [Online]. Available: \url{https://huggingface.co/google/flan-t5-small}
+\bibitem{luo2022biogpt} R. Luo \textit{et al.}, ``BioGPT: Generative pre-trained transformer for biomedical text generation and mining,'' \textit{Brief. Bioinform.}, vol. 23, no. 6, Art. no. bbac409, 2022, doi: 10.1093/bib/bbac409.
+\bibitem{raffel2020t5} C. Raffel \textit{et al.}, ``Exploring the limits of transfer learning with a unified text-to-text transformer,'' \textit{J. Mach. Learn. Res.}, vol. 21, no. 140, pp. 1--67, 2020.
+\bibitem{lewis2020rag} P. Lewis \textit{et al.}, ``Retrieval-augmented generation for knowledge-intensive NLP tasks,'' in \textit{Adv. Neural Inf. Process. Syst.}, vol. 33, 2020, pp. 9459--9474.
+\bibitem{li2025biorab} M. Li, Z. Zhan, H. Yang, Y. Xiao, H. Zhou, J. Huang, and R. Zhang, ``Benchmarking retrieval-augmented large language models in biomedical NLP: Application, robustness, and self-awareness,'' \textit{Sci. Adv.}, vol. 11, no. 47, Art. no. eadr1443, 2025, doi: 10.1126/sciadv.adr1443.
+\bibitem{zhang2026pubmedreasoner} Y. Zhang, X. Liu, and F. Murai, ``PubMed Reasoner: Dynamic reasoning-based retrieval for evidence-grounded biomedical question answering,'' in \textit{Proc. 64th Annu. Meeting Assoc. Comput. Linguistics (Vol. 1: Long Papers)}, San Diego, CA, USA, 2026, pp. 16753--16763, doi: 10.18653/v1/2026.acl-long.763.
+\bibitem{nourbakhsh2026retrieval} E. Nourbakhsh, R. Slavin, K. Yang, and A. Rios, ``When retrieval doesn't help: A large-scale study of biomedical RAG,'' in \textit{Proc. BioNLP Workshop}, San Diego, CA, USA, 2026, pp. 890--910, doi: 10.18653/v1/2026.bionlp-1.72.
+\bibitem{wolf2020transformers} T. Wolf \textit{et al.}, ``Transformers: State-of-the-art natural language processing,'' in \textit{Proc. EMNLP: System Demonstrations}, 2020, pp. 38--45.
+\bibitem{pedregosa2011sklearn} F. Pedregosa \textit{et al.}, ``Scikit-learn: Machine learning in Python,'' \textit{J. Mach. Learn. Res.}, vol. 12, pp. 2825--2830, 2011.
+\bibitem{loshchilov2019adamw} I. Loshchilov and F. Hutter, ``Decoupled weight decay regularization,'' in \textit{Proc. Int. Conf. Learn. Represent. (ICLR)}, 2019.
+\bibitem{efron1993bootstrap} B. Efron and R. J. Tibshirani, \textit{An Introduction to the Bootstrap}. New York, NY, USA: Chapman \& Hall, 1993.
+\end{thebibliography}
+
+\end{document}

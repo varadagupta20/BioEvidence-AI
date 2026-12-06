@@ -1,0 +1,53 @@
+{
+  "m3_selected_section_share": {
+    "BACKGROUND": 0.23,
+    "RESULTS": 0.177,
+    "METHODS": 0.136,
+    "OBJECTIVE": 0.124,
+    "PURPOSE": 0.055,
+    "OBJECTIVES": 0.052,
+    "INTRODUCTION": 0.03,
+    "AIMS": 0.016
+  },
+  "m3_records_with_results_sentence": 0.354,
+  "m3_acc_with_results_sentence": 0.5423728813559322,
+  "m3_acc_without_results_sentence": 0.5510835913312694,
+  "M2_n_truncated": 91,
+  "M2_acc_truncated": 0.5164835164835165,
+  "M2_acc_not_truncated": 0.5476772616136919,
+  "M4_n_truncated": 91,
+  "M4_acc_truncated": 0.7032967032967034,
+  "M4_acc_not_truncated": 0.5965770171149144,
+  "M2_M3_agreement": 0.812,
+  "M2_right_M3_wrong": 39,
+  "M2_wrong_M3_right": 42,
+  "M4_M5_agreement": 0.692,
+  "M4_right_M5_wrong": 78,
+  "M4_wrong_M5_right": 54,
+  "B0_pred_counts": {
+    "yes": 347,
+    "no": 150,
+    "maybe": 3
+  },
+  "M1_pred_counts": {
+    "no": 500
+  },
+  "M2_pred_counts": {
+    "yes": 383,
+    "no": 117
+  },
+  "M3_pred_counts": {
+    "yes": 375,
+    "no": 125
+  },
+  "M4_pred_counts": {
+    "yes": 331,
+    "no": 147,
+    "maybe": 22
+  },
+  "M5_pred_counts": {
+    "yes": 448,
+    "no": 46,
+    "maybe": 6
+  }
+}
